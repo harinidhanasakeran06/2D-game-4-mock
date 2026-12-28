@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0746: Kinetic Catoptric</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <header id="hud" class="hidden">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">LEVEL</span>
+          <span id="hud-level" class="hud-value">1 / 2</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">TIMER</span>
+          <span id="hud-timer" class="hud-value">02:00</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">RECEIVERS</span>
+          <span id="hud-receivers" class="hud-value">0 / 1</span>
+        </div>
+      </div>
+
+      <div id="wind-panel" class="hud-pill wind-pill">
+        <span class="hud-label" id="wind-state-label">WIND: STEADY</span>
+        <div class="wind-bar-track">
+          <div id="wind-bar-fill" class="wind-bar-fill"></div>
+        </div>
+        <span id="lull-warning" class="lull-warning hidden">LULL INCOMING</span>
+      </div>
+
+      <div class="hud-group hud-actions">
+        <button id="btn-mute" class="btn-icon" title="Toggle Sound (M)">SFX: ON</button>
+        <button id="btn-restart" class="btn-icon" title="Instant Restart (R)">RESTART</button>
+      </div>
+    </header>
+
+    <div id="canvas-stage">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- Title Overlay -->
+      <div id="overlay-title" class="overlay">
+        <div class="overlay-card">
+          <div class="eyebrow">G0746 // ABANDONED OBSERVATORY</div>
+          <h1>KINETIC CATOPTRIC</h1>
+          <p class="subtitle">
+            Align wind-driven parabolic reflectors and 45&deg; rotating mirrors to channel
+            dying sunlight into the solar receivers before the observatory falls silent.
+          </p>
+          <div class="controls-grid">
+            <div><kbd>A</kbd> <kbd>D</kbd> / <kbd>&larr;</kbd> <kbd>&rarr;</kbd> Crank Reflector Tilt</div>
+            <div><kbd>W</kbd> <kbd>S</kbd> / <kbd>&uarr;</kbd> <kbd>&darr;</kbd> Fine Crank Adjustment</div>
+            <div><kbd>Mouse Drag</kbd> Direct Reflector Alignment</div>
+            <div><kbd>Click Switch</kbd> / <kbd>E</kbd> Rotate Mirror 45&deg;</div>
+            <div><kbd>R</kbd> Instant Restart</div>
+            <div><kbd>M</kbd> Mute Audio</div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-start-l1" class="btn-primary">PLAY LEVEL 1</button>
+            <button id="btn-start-l2" class="btn-secondary">LEVEL 2</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div id="overlay-win" class="overlay hidden">
+        <div class="overlay-card win-card">
+          <div class="eyebrow">ALIGNMENT CONFIRMED</div>
+          <h2 id="win-title">LEVEL 1 COMPLETE</h2>
+          <p id="win-stats" class="subtitle">Time Remaining: 01:12</p>
+          <div class="btn-row">
+            <button id="btn-next-level" class="btn-primary">NEXT LEVEL</button>
+            <button id="btn-win-restart" class="btn-secondary">REPLAY LEVEL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-lose" class="overlay hidden">
+        <div class="overlay-card lose-card">
+          <div class="eyebrow">DARKNESS FALLS</div>
+          <h2>TIMER EXPIRED</h2>
+          <p id="lose-stats" class="subtitle">The gust lulls sealed the observatory dome before alignment completed.</p>
+          <div class="btn-row">
+            <button id="btn-lose-restart" class="btn-primary">INSTANT RESTART</button>
+            <button id="btn-lose-menu" class="btn-secondary">LEVEL SELECT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="footer-bar" class="hidden">
+      <span id="footer-hint">A/D or Drag to tilt reflector &bull; Click switches or press 1/2/E to rotate mirrors 45&deg; &bull; R to restart</span>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
