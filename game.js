@@ -163,6 +163,7 @@
     };
 
     initDust();
+    traceSunlight();
     updateHUD();
   }
 
@@ -214,7 +215,19 @@
     for (const sw of switches) {
       const dx = x - sw.x;
       const dy = y - sw.y;
-      if (dx * dx + dy * dy <= 34 * 34) return sw;
+      if (dx * dx + dy * dy <= 42 * 42) return sw;
+    }
+    return null;
+  }
+
+  function findMirrorSwitchAt(x, y) {
+    for (const m of mirrors) {
+      const dx = x - m.x;
+      const dy = y - m.y;
+      if (dx * dx + dy * dy <= 46 * 46) {
+        const sw = switches.find((s) => s.targetMirrorIds.includes(m.id));
+        if (sw) return sw;
+      }
     }
     return null;
   }
@@ -1278,7 +1291,7 @@
     mouseX = pos.x;
     mouseY = pos.y;
 
-    const sw = findSwitchAt(pos.x, pos.y);
+    const sw = findSwitchAt(pos.x, pos.y) || findMirrorSwitchAt(pos.x, pos.y);
     if (sw) {
       activateSwitch(sw);
       return;
@@ -1287,6 +1300,7 @@
     // Begin dragging player reflector to align directly with mouse
     isDraggingReflector = true;
     movedReflector = true;
+    reflector.angVel = 0;
     aimReflectorAt(pos.x, pos.y);
   });
 
@@ -1295,7 +1309,10 @@
     mouseX = pos.x;
     mouseY = pos.y;
 
-    const sw = mode === "playing" ? findSwitchAt(pos.x, pos.y) : null;
+    const sw =
+      mode === "playing"
+        ? findSwitchAt(pos.x, pos.y) || findMirrorSwitchAt(pos.x, pos.y)
+        : null;
     hoveredSwitchId = sw ? sw.id : null;
     canvas.style.cursor = sw
       ? "pointer"
@@ -1329,6 +1346,13 @@
   document.getElementById("btn-start-l2").addEventListener("click", () => startLevel(1));
   document.getElementById("btn-restart").addEventListener("click", () => startLevel(levelIndex));
   document.getElementById("btn-win-restart").addEventListener("click", () => startLevel(levelIndex));
+  document.getElementById("btn-win-menu").addEventListener("click", () => {
+    mode = "title";
+    overlayWin.classList.add("hidden");
+    hud.classList.add("hidden");
+    footerBar.classList.add("hidden");
+    overlayTitle.classList.remove("hidden");
+  });
   document.getElementById("btn-lose-restart").addEventListener("click", () => startLevel(levelIndex));
   btnNextLevel.addEventListener("click", () => startLevel(levelIndex + 1));
   document.getElementById("btn-lose-menu").addEventListener("click", () => {
